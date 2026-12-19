@@ -34,7 +34,7 @@
 
 <a href="https://github.com/shafranek-js/convert2md-ui"><img src="dist/tile-convert2md-ui-ru.svg" width="49%" alt="Convert2MD"></a> <a href="https://github.com/shafranek-js/AI-Assistant-Excel-En"><img src="dist/tile-AI-Assistant-Excel-En-ru.svg" width="49%" alt="AI Assistant for Excel"></a>
 
-<a href="https://github.com/shafranek-js/jira-tempo-telegram-report"><img src="dist/tile-jira-tempo-telegram-report-ru.svg" width="49%" alt="Jira Tempo Reporter"></a> <a href="https://github.com/shafranek-js/SonicBook"><img src="dist/tile-SonicBook-ru.svg" width="49%" alt="SonicBook"></a>
+<a href="https://github.com/shafranek-js/jira-tempo-telegram-report"><img src="dist/tile-jira-tempo-telegram-report-ru.svg" width="49%" alt="Jira Tempo Reporter"></a>
 
 ---
 
