@@ -28,7 +28,10 @@ const byName = new Map(repositories.map(r => [r.name.toLowerCase(), r]));
 const featured = {};
 for (const project of PROJECTS) {
   const repo = byName.get(project.slug.toLowerCase());
-  if (!repo) throw new Error(`Missing featured public repo: ${project.slug}`);
+  if (!repo) {
+    console.warn(`Skipping unavailable public repository: ${project.slug}`);
+    continue;
+  }
   featured[project.slug] = {
     stars: repo.stargazers_count,
     forks: repo.forks_count,
@@ -46,10 +49,10 @@ const stats = {
 await mkdir("dist", { recursive: true });
 for (const lang of ["en", "ru"]) {
   await writeFile(`dist/hero-${lang}.svg`, renderHero(lang), "utf8");
-  await writeFile(`dist/overview-${lang}.svg`, renderOverview(lang, stats, PROJECTS.length), "utf8");
+  await writeFile(`dist/overview-${lang}.svg`, renderOverview(lang, stats, Object.keys(featured).length), "utf8");
   for (const project of PROJECTS) {
     await writeFile(`dist/tile-${project.slug}-${lang}.svg`, renderCard(project, lang, featured[project.slug]), "utf8");
   }
 }
 await writeFile("stats.json", JSON.stringify(stats, null, 2) + "\n", "utf8");
-console.log(`Rendered ${PROJECTS.length} projects; public repos: ${stats.publicRepositoryCount}; stars: ${stats.totalStars}`);
+console.log(`Rendered ${PROJECTS.length} cards (${Object.keys(featured).length} public projects); public repos: ${stats.publicRepositoryCount}; stars: ${stats.totalStars}`);
