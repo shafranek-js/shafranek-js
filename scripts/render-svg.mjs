@@ -4,7 +4,7 @@ function wrap(s,n=48,max=2){let out=[],line="";for(const w of String(s).split(/\
 export const renderCard = function renderCard(p,lang,stat){
  const ru=lang==="ru", cat=ru?p.catRu:p.catEn, desc=ru?p.ru:p.en;
  const lines=wrap(desc,ru?48:50,2);
- const statsLine=stat?`<text x="24" y="151" font-family="Arial, sans-serif" font-size="12" fill="#bbc8d4">★ ${esc(stat.stars)}   ·   ${ru?"Форки":"Forks"} ${esc(stat.forks)}</text>`:`<text x="24" y="151" font-family="Arial, sans-serif" font-size="11" fill="#92a6b7">${ru?"ОТКРЫТЫЙ ИСХОДНЫЙ КОД":"OPEN SOURCE / GITHUB"}</text>`;
+ const statsLine=stat?`<text x="24" y="151" font-family="Arial, sans-serif" font-size="12" fill="#bbc8d4">★ ${esc(stat.stars)}   ·   ${ru?"Форки":"Forks"} ${esc(stat.forks)}</text>`:`<text x="24" y="151" font-family="Arial, sans-serif" font-size="11" fill="#92a6b7">${ru?"НЕТ ПУБЛИЧНОЙ СТАТИСТИКИ":"PUBLIC STATS UNAVAILABLE"}</text>`;
  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="168" viewBox="0 0 460 168" role="img" aria-label="${esc(p.name)}">
  <rect width="460" height="168" rx="15" fill="#111b25"/>
  <rect x="1" y="1" width="458" height="166" rx="14" fill="none" stroke="#314254"/>
@@ -16,7 +16,7 @@ export const renderCard = function renderCard(p,lang,stat){
  ${lines.map((s,i)=>`<text x="24" y="${91+i*20}" font-family="Arial, sans-serif" font-size="13.4" fill="#adbecc">${esc(s)}</text>`).join("\n ")}
  <path d="M24 129 H436" stroke="#304352" stroke-width="1"/>
  ${statsLine}
- <text x="436" y="151" font-family="Arial, sans-serif" font-size="11.5" text-anchor="end" font-weight="700" fill="${esc(p.color)}">${ru?"ПРОЕКТ →":"VIEW CODE →"}</text>
+ <text x="436" y="151" font-family="Arial, sans-serif" font-size="11.5" text-anchor="end" font-weight="700" fill="${esc(p.color)}">${stat?(ru?"ПРОЕКТ →":"VIEW CODE →"):(ru?"НЕДОСТУПЕН":"UNAVAILABLE")}</text>
 </svg>\n`;
 };
 export const renderHero = function renderHero(lang){
