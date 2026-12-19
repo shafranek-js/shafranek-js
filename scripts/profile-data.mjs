@@ -136,15 +136,5 @@ export const PROJECTS = [
     "en": "Turn Jira Tempo worklogs into Telegram reports.",
     "ru": "Отчёты из Jira Tempo с отправкой в Telegram.",
     "color": "#f0b86a"
-  },
-  {
-    "slug": "SonicBook",
-    "name": "SonicBook",
-    "group": "tools",
-    "catEn": "AUDIOBOOK LIBRARY",
-    "catRu": "БИБЛИОТЕКА АУДИОКНИГ",
-    "en": "Local audiobook library with downloading and playback.",
-    "ru": "Локальная библиотека с загрузкой и проигрывателем.",
-    "color": "#bba2fc"
   }
 ];
